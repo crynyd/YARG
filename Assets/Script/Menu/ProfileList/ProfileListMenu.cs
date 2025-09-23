@@ -102,7 +102,7 @@ namespace YARG.Menu.ProfileList
                 Name = "New Profile",
                 NoteSpeed = 5,
                 HighwayLength = 1,
-                GameMode = GameMode.FiveFretGuitar
+                GameMode = GameMode.Vocals,
             });
 
             RefreshList();

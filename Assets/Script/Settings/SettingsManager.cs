@@ -65,6 +65,8 @@ namespace YARG.Settings
                 nameof(Settings.PauseOnFocusLoss),
                 nameof(Settings.WrapAroundNavigation),
                 nameof(Settings.AmIAwesome),
+                nameof(Settings.WledSongEffectIP),
+                nameof(Settings.WledHonmoonIP)
             },
             new SongManagerTab("SongManager", icon: "Songs")
             {

@@ -98,6 +98,9 @@ namespace YARG.Settings
             public ToggleSetting WrapAroundNavigation { get; } = new(true);
             public ToggleSetting AmIAwesome { get; } = new(false);
 
+            public IPv4Setting WledSongEffectIP { get; } = new("192.168.1.135");
+            public IPv4Setting WledHonmoonIP { get; } = new("192.168.1.137");
+
             #endregion
 
             #region Songs

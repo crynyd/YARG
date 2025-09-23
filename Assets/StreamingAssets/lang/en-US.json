@@ -706,6 +706,14 @@
             "OpenPersistentDataPath": "Open Persistent Data Path"
         },
         "Setting": {
+            "WledSongEffectIP": {
+                "Name": "Song Effects IP",
+                "Description": "During-song WLED effects server address."
+            },
+            "WledHonmoonIP": {
+                "Name": "WLED Honmoon IP",
+                "Description": "Honmoon WLED  effects server address."
+            },
             "AllowDuplicateSongs": {
                 "Name": "Allow Duplicate Songs",
                 "Description": "Allows duplicate songs to be scanned and displayed in the library. <color=white>Rescan required if changed!</color>"

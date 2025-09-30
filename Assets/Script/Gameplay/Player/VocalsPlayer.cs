@@ -8,7 +8,9 @@ using YARG.Core.Engine;
 using YARG.Core.Engine.Vocals;
 using YARG.Core.Engine.Vocals.Engines;
 using YARG.Core.Input;
+using YARG.Core.Logging;
 using YARG.Core.Replays;
+using YARG.Gameplay.Effects;
 using YARG.Gameplay.HUD;
 using YARG.Helpers;
 using YARG.Input;
@@ -32,6 +34,8 @@ namespace YARG.Gameplay.Player
         private Transform _needleTransform;
         [SerializeField]
         private ParticleGroup _hittingParticleGroup;
+        [SerializeField]
+        private HonmoonController _honmoonController;
 
         public override bool ShouldUpdateInputsOnResume => false;
 
@@ -127,6 +131,9 @@ namespace YARG.Gameplay.Player
             Engine.OnComboIncrement += OnComboIncrement;
             Engine.OnComboReset += OnComboReset;
 
+            Engine.OnHonmoonUpdate += OnHonmoonUpdate;
+            _honmoonController = FindObjectOfType<HonmoonController>();
+
             if (vocalIndex == 0)
             {
                 if (Player.Profile.CurrentInstrument == Instrument.Vocals)
@@ -152,6 +159,8 @@ namespace YARG.Gameplay.Player
             {
                 Engine.SetSpeed(GameManager.SongSpeed);
             }
+
+            Engine.ChartEndTime = track.GetEndTime();
 
             StarScoreThresholds = PopulateStarScoreThresholds(StarMultiplierThresholds, Engine.BaseScore);
         }
@@ -545,6 +554,12 @@ namespace YARG.Gameplay.Player
         {
             var frame = new ReplayFrame(Player.Profile, EngineParams, Engine.EngineStats, ReplayInputs.ToArray());
             return (frame, Engine.EngineStats.ConstructReplayStats(Player.Profile.Name));
+        }
+
+        private void OnHonmoonUpdate(int palette, int speed)
+        {
+            YargLogger.LogTrace($"[Honmoon] Asynchronously commanding palette={palette}, speed={speed} at {Engine.CurrentTime}");
+            _honmoonController.SendHonmoonUpdate(palette, speed);
         }
     }
 }
